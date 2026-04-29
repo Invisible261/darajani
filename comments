@@ -1,0 +1,15 @@
+1.Sync to windows
+
+rsync -av --delete ~/forexledger/ /media/sf_forexledger/
+
+.................................. ........................................ .......................................
+
+2. Save the Snapshot: Once a feature works perfectly locally, you run:
+
+git add .
+git commit -m "Describe what you build"
+git push
+...........  ...............         .......................................                                ......................................................                  ..................................
+"Put all my changed files in a box (git add .), seal the box and write a label on it (git commit -m "..."), and put it on the truck to be delivered to the cloud and my live website (git push)."
+................................   .............................   .....................................      ................................... ..............       ...........................................
+
