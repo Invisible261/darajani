@@ -55,7 +55,8 @@ $reviews = $reviewsStmt->fetchAll();
 // Calculate average rating for this listing
 $avgRatingStmt = $pdo->prepare("SELECT AVG(rating) FROM reviews WHERE listing_id = ?");
 $avgRatingStmt->execute([$listingId]);
-$avgRating = round($avgRatingStmt->fetchColumn(), 1) ?: null;
+$avgRatingValue = $avgRatingStmt->fetchColumn();
+$avgRating = $avgRatingValue !== null ? round($avgRatingValue, 1) : null;
 $reviewCount = count($reviews);
 
 // Get other listings from this seller
@@ -107,7 +108,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 }
 
 // Parse images
-$images = json_decode($listing['images'], true) ?: [];
+$images = !empty($listing['images']) ? json_decode($listing['images'], true) : [];
+$images = is_array($images) ? $images : [];
 
 // Sub-category label
 $subCategoryLabels = [
