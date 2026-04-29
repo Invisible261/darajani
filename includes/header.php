@@ -19,7 +19,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="<?= SITE_URL ?>/assets/css/style.css">
 </head>
 <body>
 
@@ -30,19 +30,19 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
     <!-- Navigation -->
     <nav class="nav" id="navbar">
-        <a href="index.php" class="nav-brand">
+        <a href="<?= SITE_URL ?>/index.php" class="nav-brand">
             <span class="nav-brand-icon">🌿</span>
             Darajani
         </a>
         
         <ul class="nav-links" id="navLinks">
-            <li><a href="marketplace.php" class="<?= $currentPage === 'marketplace.php' ? 'active' : '' ?>">Marketplace</a></li>
+            <li><a href="<?= SITE_URL ?>/marketplace.php" class="<?= $currentPage === 'marketplace.php' ? 'active' : '' ?>">Marketplace</a></li>
             
             <?php if ($currentUser): ?>
-                <li><a href="dashboard.php" class="<?= $currentPage === 'dashboard.php' ? 'active' : '' ?>">Dashboard</a></li>
-                <li><a href="opportunities.php" class="<?= $currentPage === 'opportunities.php' ? 'active' : '' ?>">Opportunities</a></li>
+                <li><a href="<?= SITE_URL ?>/dashboard.php" class="<?= $currentPage === 'dashboard.php' ? 'active' : '' ?>">Dashboard</a></li>
+                <li><a href="<?= SITE_URL ?>/opportunities.php" class="<?= $currentPage === 'opportunities.php' ? 'active' : '' ?>">Opportunities</a></li>
                 <li class="nav-user-menu">
-                    <a href="profile.php?id=<?= $currentUser['id'] ?>" class="nav-user-link">
+                    <a href="<?= SITE_URL ?>/profile.php?id=<?= $currentUser['id'] ?>" class="nav-user-link">
                         <span class="nav-user-avatar">
                             <?= !empty($currentUser['avatar_url']) 
                                 ? '<img src="' . htmlspecialchars($currentUser['avatar_url']) . '" alt="' . htmlspecialchars($currentUser['name']) . '">'
@@ -52,9 +52,9 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                         <span class="nav-user-name"><?= htmlspecialchars($currentUser['name']) ?></span>
                     </a>
                 </li>
-                <li><a href="actions/logout.php" class="nav-logout">Log Out</a></li>
+                <li><a href="<?= SITE_URL ?>/actions/logout.php" class="nav-logout">Log Out</a></li>
             <?php else: ?>
-                <li><a href="login.php" class="<?= $currentPage === 'login.php' ? 'active' : '' ?>">Log In</a></li>
+                <li><a href="<?= SITE_URL ?>/login.php" class="<?= $currentPage === 'login.php' ? 'active' : '' ?>">Log In</a></li>
                 <li>
                     <button class="nav-lang-toggle" id="langToggle" aria-label="Switch language">
                         🇹🇿 SW
@@ -65,7 +65,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
         <div style="display: flex; align-items: center; gap: var(--space-md);">
             <?php if (!$currentUser): ?>
-                <a href="register.php" class="btn btn-primary btn-sm">Get Started</a>
+                <a href="<?= SITE_URL ?>/register.php" class="btn btn-primary btn-sm">Get Started</a>
             <?php endif; ?>
             <button class="nav-hamburger" id="hamburgerBtn" aria-label="Toggle menu">
                 <span></span>

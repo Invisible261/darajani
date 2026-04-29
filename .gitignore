@@ -1,0 +1,15 @@
+
+# Sensitive files
+includes/config.php
+
+# Uploaded files
+assets/uploads/profiles/*
+assets/uploads/listings/*
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
