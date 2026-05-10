@@ -120,6 +120,8 @@ $subCategoryLabels = [
     'food_beverages'    => 'Food & Beverages',
     'furniture_home'    => 'Furniture & Home Goods',
     'beauty_personal'   => 'Beauty & Personal Care',
+    'accommodation_homestay' => 'Accommodation & Homestays',
+    'other_product'     => 'Other Products',
     'design_creative'   => 'Design & Creative',
     'writing_translation'=> 'Writing & Translation',
     'technology_it'     => 'Technology & IT',
@@ -127,27 +129,22 @@ $subCategoryLabels = [
     'trades_repairs'    => 'Trades & Repairs',
     'health_wellness'   => 'Health & Wellness',
     'legal_financial'   => 'Legal & Financial',
-    'nature_wildlife'   => 'Nature & Wildlife',
-    'cultural_historical'=> 'Cultural & Historical',
-    'adventure_sport'   => 'Adventure & Sport',
-    'food_culinary'     => 'Food & Culinary',
-    'marine_water'      => 'Marine & Water',
-    'community_village' => 'Community & Village',
+    'tourism_guiding'   => 'Tourism & Guiding',
+    'events_performance' => 'Events & Performance',
+    'other_service'     => 'Other Services',
 ];
 
 // Action button text
 $actionLabels = [
     'product'    => 'Buy Now',
-    'service'    => 'Hire Now',
-    'experience' => 'Book Now'
+    'service'    => 'Hire Now'
 ];
 $actionLabel = $actionLabels[$listing['listing_type']] ?? 'Order Now';
 
 // Role labels
 $roleLabels = [
-    'producer'          => 'Producer',
-    'service_provider'  => 'Service Provider',
-    'experience_host'   => 'Experience Host',
+    'producer'          => 'Seller (Products)',
+    'service_provider'  => 'Seller (Services)',
     'buyer'             => 'Buyer'
 ];
 $sellerRole = $roleLabels[$listing['user_role']] ?? $listing['user_role'];
@@ -212,7 +209,7 @@ $sellerRole = $roleLabels[$listing['user_role']] ?? $listing['user_role'];
                 <?php else: ?>
                     <div class="gallery-placeholder">
                         <span>
-                            <?= $listing['listing_type'] === 'product' ? '📦' : ($listing['listing_type'] === 'service' ? '🛠️' : '🌍') ?>
+                            <?= $listing['listing_type'] === 'product' ? '📦' : '🛠️' ?>
                         </span>
                         <p>No images available</p>
                     </div>
@@ -224,7 +221,7 @@ $sellerRole = $roleLabels[$listing['user_role']] ?? $listing['user_role'];
                 
                 <!-- Badges -->
                 <div class="listing-info-badges">
-                    <span class="badge badge-<?= $listing['listing_type'] === 'product' ? 'product' : ($listing['listing_type'] === 'service' ? 'service' : 'experience') ?>">
+                    <span class="badge badge-<?= $listing['listing_type'] === 'product' ? 'product' : 'service' ?>">
                         <?= ucfirst($listing['listing_type']) ?>
                     </span>
                     <?php if ($listing['sub_category'] && isset($subCategoryLabels[$listing['sub_category']])): ?>
@@ -459,7 +456,7 @@ $sellerRole = $roleLabels[$listing['user_role']] ?? $listing['user_role'];
                                     <img src="<?= htmlspecialchars($otherFirstImage) ?>" alt="<?= htmlspecialchars($other['title']) ?>" loading="lazy">
                                 <?php else: ?>
                                     <div class="listing-card-image-placeholder">
-                                        <span><?= $other['listing_type'] === 'product' ? '📦' : ($other['listing_type'] === 'service' ? '🛠️' : '🌍') ?></span>
+                                        <span><?= $other['listing_type'] === 'product' ? '📦' : '🛠️' ?></span>
                                     </div>
                                 <?php endif; ?>
                             </div>

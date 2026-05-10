@@ -17,9 +17,8 @@ require_once __DIR__ . '/includes/header.php';
         From farmers and fishers to designers and tour guides — Darajani gives every Tanzanian a verified economic presence and connects them to buyers worldwide.
     </p>
     <div class="hero-roles">
-        <span class="hero-role-pill producer">🏭 Producers</span>
-        <span class="hero-role-pill service">🛠️ Service Providers</span>
-        <span class="hero-role-pill experience">🌍 Experience Hosts</span>
+        <span class="hero-role-pill producer">🏭 Products</span>
+        <span class="hero-role-pill service">🛠️ Services</span>
     </div>
     <div class="hero-actions">
         <a href="register.php" class="btn btn-accent btn-lg">Start Selling</a>
@@ -34,7 +33,7 @@ require_once __DIR__ . '/includes/header.php';
         <span class="stat-dot"></span>
         <span class="stat-item"><span class="stat-number">5,120</span> Service Providers</span>
         <span class="stat-dot"></span>
-        <span class="stat-item"><span class="stat-number">389</span> Experience Hosts</span>
+        <span class="stat-item"><span class="stat-number">389</span> Service Specialists</span>
         <span class="stat-dot"></span>
         <span class="stat-item"><span class="stat-number">58,000+</span> Transactions</span>
         <span class="stat-dot"></span>
@@ -44,7 +43,7 @@ require_once __DIR__ . '/includes/header.php';
         <span class="stat-dot"></span>
         <span class="stat-item"><span class="stat-number">5,120</span> Service Providers</span>
         <span class="stat-dot"></span>
-        <span class="stat-item"><span class="stat-number">389</span> Experience Hosts</span>
+        <span class="stat-item"><span class="stat-number">389</span> Service Specialists</span>
         <span class="stat-dot"></span>
         <span class="stat-item"><span class="stat-number">58,000+</span> Transactions</span>
         <span class="stat-dot"></span>
@@ -56,7 +55,7 @@ require_once __DIR__ . '/includes/header.php';
 <section class="role-cards-section" id="roles">
     <div class="container">
         <div class="section-header">
-            <span class="section-label">Three Ways to Earn</span>
+            <span class="section-label">Two Ways to Earn</span>
             <h2 class="section-title">What do you do?</h2>
             <p class="section-subtitle">Choose your role. We handle the platform. You focus on what you do best.</p>
         </div>
@@ -68,8 +67,8 @@ require_once __DIR__ . '/includes/header.php';
                     <span class="role-card-icon">🏭</span>
                     <span class="role-card-badge products">Products</span>
                 </div>
-                <h3>Producer</h3>
-                <p class="role-card-desc">You make or grow something real. List your products, get AI-suggested fair pricing, and sell to buyers locally and internationally.</p>
+                <h3>Seller (Products)</h3>
+                <p class="role-card-desc">You make or grow something physical. List your products, get AI-suggested fair pricing, and sell to buyers locally and internationally.</p>
                 <div class="role-card-examples">
                     <span class="role-card-example-tag">Farmer</span>
                     <span class="role-card-example-tag">Fisher</span>
@@ -77,9 +76,9 @@ require_once __DIR__ . '/includes/header.php';
                     <span class="role-card-example-tag">Tailor</span>
                     <span class="role-card-example-tag">Potter</span>
                     <span class="role-card-example-tag">Baker</span>
-                    <span class="role-card-example-tag">+ more</span>
+                    <span class="role-card-example-tag">Homestay Host</span>
                 </div>
-                <a href="register.php?role=producer" class="btn btn-primary">Join as Producer</a>
+                <a href="register.php?role=producer" class="btn btn-primary">Join as Seller</a>
             </div>
 
             <!-- Service Provider Card -->
@@ -88,38 +87,19 @@ require_once __DIR__ . '/includes/header.php';
                     <span class="role-card-icon">🛠️</span>
                     <span class="role-card-badge services">Services</span>
                 </div>
-                <h3>Service Provider</h3>
-                <p class="role-card-desc">You offer a skill or trade. Build a verified profile with portfolio and ratings. Get hired by clients across Tanzania and beyond.</p>
+                <h3>Seller (Services)</h3>
+                <p class="role-card-desc">You offer a skill, trade, or experience. Build a verified profile with portfolio and ratings. Get hired by clients across Tanzania and beyond.</p>
                 <div class="role-card-examples">
                     <span class="role-card-example-tag">Designer</span>
                     <span class="role-card-example-tag">Translator</span>
                     <span class="role-card-example-tag">Mechanic</span>
                     <span class="role-card-example-tag">Tutor</span>
+                    <span class="role-card-example-tag">Tour Guide</span>
                     <span class="role-card-example-tag">Photographer</span>
                     <span class="role-card-example-tag">Electrician</span>
-                    <span class="role-card-example-tag">+ more</span>
+                    <span class="role-card-example-tag">Cook</span>
                 </div>
-                <a href="register.php?role=service_provider" class="btn btn-primary">Join as Service Provider</a>
-            </div>
-
-            <!-- Experience Host Card -->
-            <div class="role-card experience animate-on-scroll">
-                <div class="role-card-header">
-                    <span class="role-card-icon">🌍</span>
-                    <span class="role-card-badge experiences">Experiences</span>
-                </div>
-                <h3>Experience Host</h3>
-                <p class="role-card-desc">You offer a real-world experience. List your tours, classes, or adventures. Auto-translate listings for international visitors.</p>
-                <div class="role-card-examples">
-                    <span class="role-card-example-tag">Tour Guide</span>
-                    <span class="role-card-example-tag">Safari Host</span>
-                    <span class="role-card-example-tag">Cooking Class</span>
-                    <span class="role-card-example-tag">Dive Instructor</span>
-                    <span class="role-card-example-tag">Homestay Host</span>
-                    <span class="role-card-example-tag">Cultural Performer</span>
-                    <span class="role-card-example-tag">+ more</span>
-                </div>
-                <a href="register.php?role=experience_host" class="btn btn-primary">Join as Experience Host</a>
+                <a href="register.php?role=service_provider" class="btn btn-primary">Join as Seller</a>
             </div>
 
         </div>
@@ -143,7 +123,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="step-card animate-on-scroll">
                 <div class="step-number">2</div>
                 <h3>List Your Offer</h3>
-                <p>Post your products, services, or experiences. Use AI tools to set fair prices, write bios, or translate descriptions.</p>
+                <p>Post your products or services. Use AI tools to set fair prices or write bios.</p>
             </div>
             <div class="step-card animate-on-scroll">
                 <div class="step-number">3</div>
@@ -175,6 +155,7 @@ require_once __DIR__ . '/includes/header.php';
                     <li>Food & beverages</li>
                     <li>Furniture & home goods</li>
                     <li>Beauty & personal care</li>
+                    <li>Accommodation & homestays</li>
                     <li>Other products</li>
                 </ul>
             </div>
@@ -190,21 +171,9 @@ require_once __DIR__ . '/includes/header.php';
                     <li>Trades & repairs</li>
                     <li>Health & wellness</li>
                     <li>Legal & financial</li>
+                    <li>Tourism & guiding</li>
+                    <li>Events & performance</li>
                     <li>Other services</li>
-                </ul>
-            </div>
-
-            <!-- Experiences -->
-            <div class="category-column experiences animate-on-scroll">
-                <h4>🌍 Experiences</h4>
-                <ul>
-                    <li>Nature & wildlife</li>
-                    <li>Cultural & historical</li>
-                    <li>Adventure & sport</li>
-                    <li>Food & culinary</li>
-                    <li>Marine & water</li>
-                    <li>Community & village</li>
-                    <li>Other experiences</li>
                 </ul>
             </div>
 

@@ -18,8 +18,7 @@ $subCategory = $user['sub_category'] ?? '';
 // Determine listing type from user role
 $listingTypeMap = [
     'producer'          => 'product',
-    'service_provider'  => 'service',
-    'experience_host'   => 'experience'
+    'service_provider'  => 'service'
 ];
 $listingType = $listingTypeMap[$userRole] ?? 'product';
 
@@ -33,6 +32,7 @@ $subCategoryLabels = [
     'food_beverages'    => 'Food & Beverages',
     'furniture_home'    => 'Furniture & Home Goods',
     'beauty_personal'   => 'Beauty & Personal Care',
+    'accommodation_homestay' => 'Accommodation & Homestays',
     'other_product'     => 'Other Products',
     // Services
     'design_creative'   => 'Design & Creative',
@@ -42,15 +42,9 @@ $subCategoryLabels = [
     'trades_repairs'    => 'Trades & Repairs',
     'health_wellness'   => 'Health & Wellness',
     'legal_financial'   => 'Legal & Financial',
-    'other_service'     => 'Other Services',
-    // Experiences
-    'nature_wildlife'   => 'Nature & Wildlife',
-    'cultural_historical'=> 'Cultural & Historical',
-    'adventure_sport'   => 'Adventure & Sport',
-    'food_culinary'     => 'Food & Culinary',
-    'marine_water'      => 'Marine & Water',
-    'community_village' => 'Community & Village',
-    'other_experience'  => 'Other Experiences'
+    'tourism_guiding'   => 'Tourism & Guiding',
+    'events_performance' => 'Events & Performance',
+    'other_service'     => 'Other Services'
 ];
 $subCategoryLabel = $subCategoryLabels[$subCategory] ?? $subCategory;
 
@@ -60,8 +54,6 @@ $aiTranslatedText = null;
 
 // Check for AI feature triggers
 $showAIPrice = isset($_GET['ai']) && $_GET['ai'] === 'price' && $userRole === 'producer';
-$showAITranslate = isset($_GET['ai']) && $_GET['ai'] === 'translate' && $userRole === 'experience_host';
-
 // Handle form submission
 $errors = [];
 $success = false;
@@ -78,8 +70,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Dynamic fields
     $quantity       = trim($_POST['quantity'] ?? '');
     $deliveryTime   = trim($_POST['delivery_time'] ?? '');
-    $duration       = trim($_POST['duration'] ?? '');
-    $maxGroupSize   = trim($_POST['max_group_size'] ?? '');
 
     // Validation
     if (empty($title)) {
@@ -191,13 +181,6 @@ $fieldLabels = [
         'extra_field_label' => 'Delivery Time',
         'extra_field_placeholder' => 'e.g. 3 days, 1 week',
         'extra_field_name' => 'delivery_time'
-    ],
-    'experience_host' => [
-        'price_placeholder' => 'e.g. 150000',
-        'price_unit_placeholder' => 'e.g. per person, per group',
-        'extra_field_label' => 'Duration',
-        'extra_field_placeholder' => 'e.g. 1 day, 4 hours',
-        'extra_field_name' => 'duration'
     ]
 ];
 
@@ -216,7 +199,7 @@ $labels = $fieldLabels[$userRole] ?? $fieldLabels['producer'];
                     <h1>Create New Listing</h1>
                     <p>
                         Listing as a 
-                        <span class="badge badge-<?= $listingType === 'product' ? 'product' : ($listingType === 'service' ? 'service' : 'experience') ?>">
+                        <span class="badge badge-<?= $listingType === 'product' ? 'product' : 'service' ?>">
                             <?= htmlspecialchars($subCategoryLabel) ?>
                         </span>
                     </p>
@@ -226,7 +209,7 @@ $labels = $fieldLabels[$userRole] ?? $fieldLabels['producer'];
                     <div class="flash-message flash-error"><?= $errors['general'] ?></div>
                 <?php endif; ?>
 
-                <form method="POST" action="create_listing.php<?= $showAIPrice ? '?ai=price' : ($showAITranslate ? '?ai=translate' : '') ?>" enctype="multipart/form-data" class="create-listing-form" novalidate>
+                <form method="POST" action="create_listing.php<?= $showAIPrice ? '?ai=price' : '' ?>" enctype="multipart/form-data" class="create-listing-form" novalidate>
                     
                     <!-- Title -->
                     <div class="form-group">
@@ -240,7 +223,6 @@ $labels = $fieldLabels[$userRole] ?? $fieldLabels['producer'];
                             placeholder="<?php
                                 if ($userRole === 'producer') echo 'e.g. Fresh Maize from Morogoro';
                                 elseif ($userRole === 'service_provider') echo 'e.g. Professional Logo Design';
-                                else echo 'e.g. Kilimanjaro Day Hike';
                             ?>"
                             required
                         >
@@ -275,17 +257,6 @@ $labels = $fieldLabels[$userRole] ?? $fieldLabels['producer'];
                             placeholder="Eleza unachotoa kwa Kiswahili..."
                         ><?= htmlspecialchars($_POST['description_sw'] ?? '') ?></textarea>
                         
-                        <?php if ($userRole === 'experience_host'): ?>
-                            <div class="ai-action-row">
-                                <button type="button" class="btn btn-sm btn-ghost ai-translate-btn" id="translateToSw">
-                                    🌐 Translate English → Swahili (AI)
-                                </button>
-                                <button type="button" class="btn btn-sm btn-ghost ai-translate-btn" id="translateToEn">
-                                    🌐 Translate Swahili → English (AI)
-                                </button>
-                                <span class="ai-status" id="translateStatus"></span>
-                            </div>
-                        <?php endif; ?>
                     </div>
 
                     <!-- Price -->
@@ -347,22 +318,6 @@ $labels = $fieldLabels[$userRole] ?? $fieldLabels['producer'];
                             placeholder="<?= $labels['extra_field_placeholder'] ?>"
                         >
                     </div>
-
-                    <!-- Max Group Size (Experience Hosts only) -->
-                    <?php if ($userRole === 'experience_host'): ?>
-                        <div class="form-group">
-                            <label for="max_group_size" class="form-label">Maximum Group Size</label>
-                            <input 
-                                type="number" 
-                                id="max_group_size" 
-                                name="max_group_size" 
-                                class="form-input"
-                                value="<?= htmlspecialchars($_POST['max_group_size'] ?? '') ?>"
-                                placeholder="e.g. 10"
-                                min="1"
-                            >
-                        </div>
-                    <?php endif; ?>
 
                     <!-- Location -->
                     <div class="form-group">
@@ -501,56 +456,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 priceStatus.textContent = '✅ Suggested price: TSh ' + suggestedPrice.toLocaleString();
                 priceStatus.style.color = 'var(--color-success)';
             }, 1500);
-        });
-    }
-
-    // ========== AI TRANSLATION ==========
-    const translateToSw = document.getElementById('translateToSw');
-    const translateToEn = document.getElementById('translateToEn');
-    const translateStatus = document.getElementById('translateStatus');
-    const descEn = document.getElementById('description');
-    const descSw = document.getElementById('description_sw');
-    
-    if (translateToSw) {
-        translateToSw.addEventListener('click', function() {
-            if (!descEn.value.trim()) {
-                translateStatus.textContent = 'Please enter English text first.';
-                translateStatus.style.color = 'var(--color-error)';
-                return;
-            }
-            
-            translateToSw.disabled = true;
-            translateToSw.textContent = '⏳ Translating...';
-            
-            // Simulate AI translation
-            setTimeout(function() {
-                descSw.value = '[Swahili translation of: ' + descEn.value.substring(0, 100) + '...]';
-                translateToSw.disabled = false;
-                translateToSw.textContent = '🌐 Translate English → Swahili (AI)';
-                translateStatus.textContent = '✅ Translated to Swahili';
-                translateStatus.style.color = 'var(--color-success)';
-            }, 1000);
-        });
-    }
-    
-    if (translateToEn) {
-        translateToEn.addEventListener('click', function() {
-            if (!descSw.value.trim()) {
-                translateStatus.textContent = 'Please enter Swahili text first.';
-                translateStatus.style.color = 'var(--color-error)';
-                return;
-            }
-            
-            translateToEn.disabled = true;
-            translateToEn.textContent = '⏳ Translating...';
-            
-            setTimeout(function() {
-                descEn.value = '[English translation of: ' + descSw.value.substring(0, 100) + '...]';
-                translateToEn.disabled = false;
-                translateToEn.textContent = '🌐 Translate Swahili → English (AI)';
-                translateStatus.textContent = '✅ Translated to English';
-                translateStatus.style.color = 'var(--color-success)';
-            }, 1000);
         });
     }
 

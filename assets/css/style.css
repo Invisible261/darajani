@@ -543,11 +543,6 @@ h4 { font-size: 1.125rem; font-weight: 600; }
     color: var(--color-service-text);
 }
 
-.badge-experience {
-    background-color: var(--color-experience-bg);
-    color: var(--color-experience-text);
-}
-
 .badge-status {
     font-size: 0.75rem;
 }
@@ -833,11 +828,6 @@ h4 { font-size: 1.125rem; font-weight: 600; }
     color: var(--color-service-text);
 }
 
-.hero-role-pill.experience {
-    background-color: var(--color-experience-bg);
-    color: var(--color-experience-text);
-}
-
 .hero-actions {
     display: flex;
     gap: var(--space-md);
@@ -998,10 +988,6 @@ h4 { font-size: 1.125rem; font-weight: 600; }
     background: linear-gradient(90deg, #3B82F6, #6366F1);
 }
 
-.role-card.experience::before {
-    background: linear-gradient(90deg, var(--color-accent), #F59E0B);
-}
-
 .role-card:hover {
     transform: translateY(-6px);
     box-shadow: var(--shadow-card-hover);
@@ -1036,11 +1022,6 @@ h4 { font-size: 1.125rem; font-weight: 600; }
 .role-card-badge.services {
     background-color: var(--color-service-bg);
     color: var(--color-service-text);
-}
-
-.role-card-badge.experiences {
-    background-color: var(--color-experience-bg);
-    color: var(--color-experience-text);
 }
 
 .role-card h3 {
@@ -1179,8 +1160,6 @@ h4 { font-size: 1.125rem; font-weight: 600; }
 
 .category-column.products li::before { color: var(--color-primary); }
 .category-column.services li::before { color: #3B82F6; }
-.category-column.experiences li::before { color: var(--color-accent); }
-
 /* --- Trust Banner --- */
 .trust-banner {
     background: linear-gradient(135deg, var(--color-primary) 0%, #0F4A25 100%);
@@ -1517,11 +1496,6 @@ h4 { font-size: 1.125rem; font-weight: 600; }
     background-color: var(--color-service-bg);
 }
 
-.role-option.experience input[type="radio"]:checked + .role-option-content {
-    border-color: var(--color-accent);
-    background-color: var(--color-experience-bg);
-}
-
 .role-option:hover .role-option-content {
     border-color: var(--color-primary);
     transform: translateY(-2px);
@@ -1564,11 +1538,6 @@ h4 { font-size: 1.125rem; font-weight: 600; }
 .role-option-badge.services {
     background-color: var(--color-service-bg);
     color: var(--color-service-text);
-}
-
-.role-option-badge.experiences {
-    background-color: var(--color-experience-bg);
-    color: var(--color-experience-text);
 }
 
 .role-option-badge.buyer-badge {
@@ -2522,10 +2491,6 @@ h4 { font-size: 1.125rem; font-weight: 600; }
 
 .filter-pill.service.active {
     background-color: var(--color-service-text);
-}
-
-.filter-pill.experience.active {
-    background-color: var(--color-accent);
 }
 
 /* --- Secondary Filters --- */

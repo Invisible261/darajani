@@ -95,9 +95,8 @@ $justUpdated = isset($_GET['updated']);
 
 // Role labels
 $roleLabels = [
-    'producer'          => 'Producer',
-    'service_provider'  => 'Service Provider',
-    'experience_host'   => 'Experience Host',
+    'producer'          => 'Seller (Products)',
+    'service_provider'  => 'Seller (Services)',
     'buyer'             => 'Buyer'
 ];
 $roleLabel = $roleLabels[$userRole] ?? $userRole;
@@ -182,7 +181,7 @@ $roleLabel = $roleLabels[$userRole] ?? $userRole;
                         <div class="empty-state">
                             <span class="empty-state-icon">📋</span>
                             <h3>No bookings yet</h3>
-                            <p>When someone buys your product, hires your service, or books your experience, it will appear here.</p>
+                            <p>When someone buys your product or hires your service, it will appear here.</p>
                             <?php if ($stats['active_listings'] == 0): ?>
                                 <a href="actions/create_listing.php" class="btn btn-primary">Create Your First Listing</a>
                             <?php endif; ?>
@@ -195,7 +194,7 @@ $roleLabel = $roleLabels[$userRole] ?? $userRole;
                                         <div class="booking-card-info">
                                             <h3><?= htmlspecialchars($booking['listing_title']) ?></h3>
                                             <div class="booking-card-meta">
-                                                <span class="badge badge-<?= $booking['listing_type'] === 'product' ? 'product' : ($booking['listing_type'] === 'service' ? 'service' : 'experience') ?>">
+                                                <span class="badge badge-<?= $booking['listing_type'] === 'product' ? 'product' : 'service' ?>">
                                                     <?= ucfirst($booking['listing_type']) ?>
                                                 </span>
                                                 <span>From: <strong><?= htmlspecialchars($booking['buyer_name']) ?></strong></span>
@@ -261,7 +260,7 @@ $roleLabel = $roleLabels[$userRole] ?? $userRole;
                                     <div class="listing-mini-info">
                                         <h3><?= htmlspecialchars($listing['title']) ?></h3>
                                         <div class="listing-mini-meta">
-                                            <span class="badge badge-<?= $listing['listing_type'] === 'product' ? 'product' : ($listing['listing_type'] === 'service' ? 'service' : 'experience') ?>">
+                                            <span class="badge badge-<?= $listing['listing_type'] === 'product' ? 'product' : 'service' ?>">
                                                 <?= ucfirst($listing['listing_type']) ?>
                                             </span>
                                             <?php if ($listing['ai_priced']): ?>
@@ -311,15 +310,6 @@ $roleLabel = $roleLabels[$userRole] ?? $userRole;
                                     <h3>Bio Generator</h3>
                                     <p>Generate a professional bio from your skills list automatically.</p>
                                     <a href="profile.php?id=<?= $userId ?>&edit=1&ai=bio" class="btn btn-sm btn-primary">Try It</a>
-                                </div>
-                            </div>
-                        <?php elseif ($userRole === 'experience_host'): ?>
-                            <div class="ai-tool-card">
-                                <div class="ai-tool-icon">🌐</div>
-                                <div>
-                                    <h3>Translate Description</h3>
-                                    <p>Auto-translate your experience listings between Swahili and English.</p>
-                                    <a href="actions/create_listing.php?ai=translate" class="btn btn-sm btn-primary">Try It</a>
                                 </div>
                             </div>
                         <?php endif; ?>

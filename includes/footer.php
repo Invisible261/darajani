@@ -8,14 +8,13 @@
         <div class="footer-content">
             <div>
                 <div class="footer-brand-text">🇹🇿 Darajani</div>
-                <p class="footer-tagline">Tanzania's bridge to the world. Connecting local producers, service providers, and experience hosts to global opportunity.</p>
+                <p class="footer-tagline">Tanzania's bridge to the world. Connecting local product sellers, service providers, and buyers to global opportunity.</p>
             </div>
             <div class="footer-links">
                 <h4>Marketplace</h4>
                 <ul>
                     <li><a href="marketplace.php?type=product">Products</a></li>
                     <li><a href="marketplace.php?type=service">Services</a></li>
-                    <li><a href="marketplace.php?type=experience">Experiences</a></li>
                     <li><a href="marketplace.php">Browse All</a></li>
                 </ul>
             </div>
@@ -31,9 +30,8 @@
             <div class="footer-links">
                 <h4>Join</h4>
                 <ul>
-                    <li><a href="register.php?role=producer">As a Producer</a></li>
-                    <li><a href="register.php?role=service_provider">As a Service Provider</a></li>
-                    <li><a href="register.php?role=experience_host">As an Experience Host</a></li>
+                    <li><a href="register.php?role=producer">As a Seller (Products)</a></li>
+                    <li><a href="register.php?role=service_provider">As a Seller (Services)</a></li>
                     <li><a href="register.php">As a Buyer</a></li>
                 </ul>
             </div>

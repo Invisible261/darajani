@@ -121,9 +121,8 @@ $completedBookings = $completedStmt->fetchColumn();
 
 // Role labels
 $roleLabels = [
-    'producer'          => 'Producer',
-    'service_provider'  => 'Service Provider',
-    'experience_host'   => 'Experience Host',
+    'producer'          => 'Seller (Products)',
+    'service_provider'  => 'Seller (Services)',
     'buyer'             => 'Buyer'
 ];
 $roleLabel = $roleLabels[$profileUser['user_role']] ?? $profileUser['user_role'];
@@ -137,6 +136,8 @@ $subCategoryLabels = [
     'food_beverages'    => 'Food & Beverages',
     'furniture_home'    => 'Furniture & Home Goods',
     'beauty_personal'   => 'Beauty & Personal Care',
+    'accommodation_homestay' => 'Accommodation & Homestays',
+    'other_product'     => 'Other Products',
     'design_creative'   => 'Design & Creative',
     'writing_translation'=> 'Writing & Translation',
     'technology_it'     => 'Technology & IT',
@@ -144,12 +145,9 @@ $subCategoryLabels = [
     'trades_repairs'    => 'Trades & Repairs',
     'health_wellness'   => 'Health & Wellness',
     'legal_financial'   => 'Legal & Financial',
-    'nature_wildlife'   => 'Nature & Wildlife',
-    'cultural_historical'=> 'Cultural & Historical',
-    'adventure_sport'   => 'Adventure & Sport',
-    'food_culinary'     => 'Food & Culinary',
-    'marine_water'      => 'Marine & Water',
-    'community_village' => 'Community & Village',
+    'tourism_guiding'   => 'Tourism & Guiding',
+    'events_performance' => 'Events & Performance',
+    'other_service'     => 'Other Services',
 ];
 
 // Dynamic profile fields based on sub-category
@@ -184,12 +182,6 @@ if ($profileUser['user_role'] === 'service_provider') {
     $dynamicFields[] = ['label' => 'Portfolio', 'icon' => '📂'];
 }
 
-// Experience Host fields
-if ($profileUser['user_role'] === 'experience_host') {
-    $dynamicFields[] = ['label' => 'Languages Spoken', 'icon' => '🗣️'];
-    $dynamicFields[] = ['label' => 'Years of Experience', 'icon' => '⭐'];
-    $dynamicFields[] = ['label' => 'Tour Specialties', 'icon' => '🎯'];
-}
 ?>
 
 <div class="profile-page">
@@ -217,7 +209,7 @@ if ($profileUser['user_role'] === 'experience_host') {
                         <?php if ($profileUser['is_verified']): ?>
                             <span class="badge badge-verified">🛡️ Verified Local</span>
                         <?php endif; ?>
-                        <span class="badge badge-<?= $profileUser['user_role'] === 'producer' ? 'product' : ($profileUser['user_role'] === 'service_provider' ? 'service' : ($profileUser['user_role'] === 'experience_host' ? 'experience' : '')) ?>">
+                        <span class="badge badge-<?= $profileUser['user_role'] === 'producer' ? 'product' : ($profileUser['user_role'] === 'service_provider' ? 'service' : '') ?>">
                             <?= htmlspecialchars($roleLabel) ?>
                         </span>
                         <?php if ($profileUser['sub_category'] && isset($subCategoryLabels[$profileUser['sub_category']])): ?>
@@ -424,7 +416,7 @@ if ($profileUser['user_role'] === 'experience_host') {
                                                 <img src="<?= htmlspecialchars($firstImage) ?>" alt="<?= htmlspecialchars($listing['title']) ?>" loading="lazy">
                                             <?php else: ?>
                                                 <div class="listing-card-image-placeholder">
-                                                    <span><?= $listing['listing_type'] === 'product' ? '📦' : ($listing['listing_type'] === 'service' ? '🛠️' : '🌍') ?></span>
+                                                    <span><?= $listing['listing_type'] === 'product' ? '📦' : '🛠️' ?></span>
                                                 </div>
                                             <?php endif; ?>
                                             <?php if ($listing['ai_priced']): ?>

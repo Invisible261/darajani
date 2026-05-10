@@ -9,7 +9,7 @@ $locationFilter = isset($_GET['location']) ? $_GET['location'] : '';
 $searchQuery = isset($_GET['q']) ? trim($_GET['q']) : '';
 
 // Validate type filter
-$validTypes = ['product', 'service', 'experience'];
+$validTypes = ['product', 'service'];
 if (!in_array($typeFilter, $validTypes)) {
     $typeFilter = '';
 }
@@ -87,6 +87,7 @@ $subCategories = [
         'food_beverages'    => 'Food & Beverages',
         'furniture_home'    => 'Furniture & Home Goods',
         'beauty_personal'   => 'Beauty & Personal Care',
+        'accommodation_homestay' => 'Accommodation & Homestays',
         'other_product'     => 'Other Products'
     ],
     'service' => [
@@ -97,16 +98,9 @@ $subCategories = [
         'trades_repairs'     => 'Trades & Repairs',
         'health_wellness'    => 'Health & Wellness',
         'legal_financial'    => 'Legal & Financial',
+        'tourism_guiding'    => 'Tourism & Guiding',
+        'events_performance' => 'Events & Performance',
         'other_service'      => 'Other Services'
-    ],
-    'experience' => [
-        'nature_wildlife'    => 'Nature & Wildlife',
-        'cultural_historical'=> 'Cultural & Historical',
-        'adventure_sport'    => 'Adventure & Sport',
-        'food_culinary'      => 'Food & Culinary',
-        'marine_water'       => 'Marine & Water',
-        'community_village'  => 'Community & Village',
-        'other_experience'   => 'Other Experiences'
     ]
 ];
 
@@ -117,8 +111,7 @@ if ($typeFilter && isset($subCategories[$typeFilter])) {
 } elseif (!$typeFilter) {
     $currentSubs = array_merge(
         $subCategories['product'] ?? [],
-        $subCategories['service'] ?? [],
-        $subCategories['experience'] ?? []
+        $subCategories['service'] ?? []
     );
 }
 ?>
@@ -143,7 +136,7 @@ if ($typeFilter && isset($subCategories[$typeFilter])) {
                         name="q" 
                         id="searchInput"
                         class="form-input search-input" 
-                        placeholder="Search products, services, experiences..." 
+                        placeholder="Search products and services..." 
                         value="<?= htmlspecialchars($searchQuery) ?>"
                     >
                     <?php if ($searchQuery): ?>
@@ -172,10 +165,6 @@ if ($typeFilter && isset($subCategories[$typeFilter])) {
                 <a href="marketplace.php?type=service<?= $searchQuery ? '&q=' . urlencode($searchQuery) : '' ?><?= $locationFilter ? '&location=' . urlencode($locationFilter) : '' ?>" 
                    class="filter-pill service <?= $typeFilter === 'service' ? 'active' : '' ?>">
                     🛠️ Services
-                </a>
-                <a href="marketplace.php?type=experience<?= $searchQuery ? '&q=' . urlencode($searchQuery) : '' ?><?= $locationFilter ? '&location=' . urlencode($locationFilter) : '' ?>" 
-                   class="filter-pill experience <?= $typeFilter === 'experience' ? 'active' : '' ?>">
-                    🌍 Experiences
                 </a>
             </div>
 
@@ -264,7 +253,7 @@ if ($typeFilter && isset($subCategories[$typeFilter])) {
                                 <?php else: ?>
                                     <div class="listing-card-image-placeholder">
                                         <span>
-                                            <?= $listing['listing_type'] === 'product' ? '📦' : ($listing['listing_type'] === 'service' ? '🛠️' : '🌍') ?>
+                                            <?= $listing['listing_type'] === 'product' ? '📦' : '🛠️' ?>
                                         </span>
                                     </div>
                                 <?php endif; ?>
@@ -280,8 +269,8 @@ if ($typeFilter && isset($subCategories[$typeFilter])) {
                                 </div>
 
                                 <!-- Type Badge -->
-                                <span class="listing-type-badge badge-<?= $listing['listing_type'] === 'product' ? 'product' : ($listing['listing_type'] === 'service' ? 'service' : 'experience') ?>">
-                                    <?= $listing['listing_type'] === 'product' ? 'Product' : ($listing['listing_type'] === 'service' ? 'Service' : 'Experience') ?>
+                                <span class="listing-type-badge badge-<?= $listing['listing_type'] === 'product' ? 'product' : 'service' ?>">
+                                    <?= $listing['listing_type'] === 'product' ? 'Product' : 'Service' ?>
                                 </span>
                             </div>
 

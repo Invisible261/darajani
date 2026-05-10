@@ -10,7 +10,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Darajani - Tanzania's Digital Marketplace. Connecting producers, service providers, and experience hosts to buyers worldwide.">
+    <meta name="description" content="Darajani - Tanzania's Digital Marketplace. Connecting product sellers, service sellers, and buyers worldwide.">
     <title>Darajani — Tanzania's Digital Marketplace</title>
     
     <!-- Fonts -->
@@ -37,6 +37,8 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         
         <ul class="nav-links" id="navLinks">
             <li><a href="<?= SITE_URL ?>/marketplace.php" class="<?= $currentPage === 'marketplace.php' ? 'active' : '' ?>">Marketplace</a></li>
+            <li><a href="<?= SITE_URL ?>/marketplace.php?type=product">Products</a></li>
+            <li><a href="<?= SITE_URL ?>/marketplace.php?type=service">Services</a></li>
             
             <?php if ($currentUser): ?>
                 <li><a href="<?= SITE_URL ?>/dashboard.php" class="<?= $currentPage === 'dashboard.php' ? 'active' : '' ?>">Dashboard</a></li>

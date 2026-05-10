@@ -10,7 +10,7 @@ if (isLoggedIn()) {
 
 // Get pre-selected role from URL (from landing page cards)
 $preselectedRole = isset($_GET['role']) ? $_GET['role'] : '';
-$validRoles = ['producer', 'service_provider', 'experience_host', 'buyer'];
+$validRoles = ['producer', 'service_provider', 'buyer'];
 if (!in_array($preselectedRole, $validRoles)) {
     $preselectedRole = '';
 }
@@ -25,6 +25,7 @@ $subCategories = [
         'food_beverages'   => 'Food & Beverages',
         'furniture_home'   => 'Furniture & Home Goods',
         'beauty_personal'  => 'Beauty & Personal Care',
+        'accommodation_homestay' => 'Accommodation & Homestays',
         'other_product'    => 'Other Products'
     ],
     'service_provider' => [
@@ -35,16 +36,9 @@ $subCategories = [
         'trades_repairs'    => 'Trades & Repairs',
         'health_wellness'   => 'Health & Wellness',
         'legal_financial'   => 'Legal & Financial',
+        'tourism_guiding'   => 'Tourism & Guiding',
+        'events_performance' => 'Events & Performance',
         'other_service'     => 'Other Services'
-    ],
-    'experience_host' => [
-        'nature_wildlife'   => 'Nature & Wildlife',
-        'cultural_historical' => 'Cultural & Historical',
-        'adventure_sport'   => 'Adventure & Sport',
-        'food_culinary'     => 'Food & Culinary',
-        'marine_water'      => 'Marine & Water',
-        'community_village' => 'Community & Village',
-        'other_experience'  => 'Other Experiences'
     ],
     'buyer' => [] // Buyers don't need sub-category
 ];
@@ -179,7 +173,7 @@ if ($preselectedRole || isset($_POST['user_role'])) {
                             <input type="radio" name="user_role" value="producer" required>
                             <span class="role-option-content">
                                 <span class="role-option-icon">🏭</span>
-                                <span class="role-option-title">Producer</span>
+                                <span class="role-option-title">Seller (Products)</span>
                                 <span class="role-option-desc">You make or grow something physical — farmer, fisher, carpenter, tailor, baker, potter...</span>
                                 <span class="role-option-badge products">Products</span>
                             </span>
@@ -190,20 +184,9 @@ if ($preselectedRole || isset($_POST['user_role'])) {
                             <input type="radio" name="user_role" value="service_provider" required>
                             <span class="role-option-content">
                                 <span class="role-option-icon">🛠️</span>
-                                <span class="role-option-title">Service Provider</span>
-                                <span class="role-option-desc">You offer a skill or trade — designer, translator, mechanic, tutor, photographer, electrician...</span>
+                                <span class="role-option-title">Seller (Services)</span>
+                                <span class="role-option-desc">You offer a skill, trade, or experience — designer, translator, mechanic, tutor, photographer, electrician...</span>
                                 <span class="role-option-badge services">Services</span>
-                            </span>
-                        </label>
-
-                        <!-- Experience Host -->
-                        <label class="role-option experience">
-                            <input type="radio" name="user_role" value="experience_host" required>
-                            <span class="role-option-content">
-                                <span class="role-option-icon">🌍</span>
-                                <span class="role-option-title">Experience Host</span>
-                                <span class="role-option-desc">You offer a real-world experience — tour guide, safari host, cooking class, dive instructor...</span>
-                                <span class="role-option-badge experiences">Experiences</span>
                             </span>
                         </label>
 
@@ -213,7 +196,7 @@ if ($preselectedRole || isset($_POST['user_role'])) {
                             <span class="role-option-content">
                                 <span class="role-option-icon">👤</span>
                                 <span class="role-option-title">Buyer</span>
-                                <span class="role-option-desc">You're here to browse, buy products, hire services, or book experiences. No selling — just discovering.</span>
+                                <span class="role-option-desc">You're here to browse, buy products, or hire services. No selling — just discovering.</span>
                                 <span class="role-option-badge buyer-badge">Browse & Buy</span>
                             </span>
                         </label>
@@ -235,9 +218,8 @@ if ($preselectedRole || isset($_POST['user_role'])) {
             <?php 
                 $selectedRole = $preselectedRole ?: ($_POST['user_role'] ?? '');
                 $roleLabels = [
-                    'producer'          => 'Producer',
-                    'service_provider'  => 'Service Provider',
-                    'experience_host'   => 'Experience Host',
+                    'producer'          => 'Seller (Products)',
+                    'service_provider'  => 'Seller (Services)',
                     'buyer'             => 'Buyer'
                 ];
                 $roleLabel = $roleLabels[$selectedRole] ?? '';
