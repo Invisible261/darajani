@@ -7,7 +7,7 @@
     <footer class="footer">
         <div class="footer-content">
             <div>
-                <div class="footer-brand-text">🌿 Darajani</div>
+                <div class="footer-brand-text">🇹🇿 Darajani</div>
                 <p class="footer-tagline">Tanzania's bridge to the world. Connecting local producers, service providers, and experience hosts to global opportunity.</p>
             </div>
             <div class="footer-links">

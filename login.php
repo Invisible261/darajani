@@ -53,7 +53,7 @@ $justLoggedOut = isset($_GET['message']) && $_GET['message'] === 'logged_out';
             <div class="login-card">
                 <div class="login-card-header">
                     <a href="index.php" class="login-brand">
-                        <span>🌿</span> Darajani
+                        <span>🇹🇿</span> Darajani
                     </a>
                     <h1>Welcome back</h1>
                     <p>Log in to your Darajani account</p>

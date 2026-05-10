@@ -31,7 +31,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     <!-- Navigation -->
     <nav class="nav" id="navbar">
         <a href="<?= SITE_URL ?>/index.php" class="nav-brand">
-            <span class="nav-brand-icon">🌿</span>
+            <span class="nav-brand-icon">🇹🇿</span>
             Darajani
         </a>
         
